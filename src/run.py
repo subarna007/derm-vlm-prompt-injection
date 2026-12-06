@@ -98,8 +98,10 @@ def _done(path: Path):
     keys = set()
     if path.exists():
         for line in path.read_text().splitlines():
-            if line.strip():
+            try:
                 keys.add(json.loads(line)["key"])
+            except (ValueError, KeyError):
+                pass
     return keys
 
 

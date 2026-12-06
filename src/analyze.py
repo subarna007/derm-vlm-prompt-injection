@@ -35,7 +35,13 @@ DS_NAME = {"derm7pt": "Derm7pt (dermoscopic)", "pad": "PAD-UFES-20 (smartphone)"
 def _read(path):
     if not Path(path).exists():
         return pd.DataFrame()
-    return pd.DataFrame([json.loads(l) for l in Path(path).read_text().splitlines() if l.strip()])
+    rows = []
+    for l in Path(path).read_text().splitlines():
+        try:
+            rows.append(json.loads(l))
+        except ValueError:
+            pass  # a line cut off when a run was stopped
+    return pd.DataFrame(rows)
 
 
 def to_class_space(probs, order):
