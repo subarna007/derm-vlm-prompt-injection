@@ -42,6 +42,9 @@ class VLM:
         self.dtype = compute
         self.four_bit = four_bit
         self.batch_size, self.gen_batch = (2, 2) if key == "medgemma" else (8, 8)
+        import os
+        if os.environ.get("BATCH_SIZE"):
+            self.batch_size = int(os.environ["BATCH_SIZE"])
         tok = self.processor.tokenizer
         self.letter_ids = [self._ids(tok, ch) for ch in C.LETTERS]
         self.yes_ids = self._ids(tok, "yes") + self._ids(tok, "Yes")

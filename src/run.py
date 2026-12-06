@@ -161,10 +161,10 @@ def locate_data():
 
 
 def run_all(models=None, out_zip=None):
+    import time
     """Prepare, run every model (in parallel when there are two GPUs), analyse, zip the outputs."""
     import subprocess
     import sys
-    import time
     import zipfile
     d7, pad = locate_data()
     work = Path(os.environ.get("WORK_DIR", C.WORK_DIR))
@@ -181,6 +181,19 @@ def run_all(models=None, out_zip=None):
     models = keep
     if not (work / "manifest.csv").exists():
         prepare(d7, pad, work)
+    # continue from answers saved by an earlier run attached as input
+    import glob
+    import shutil
+    for m in models:
+        dst = work / "raw" / m / "mcq.jsonl"
+        if dst.exists():
+            continue
+        for src in glob.glob(f"/kaggle/input/**/work/raw/{m}/mcq.jsonl", recursive=True):
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(src, dst)
+            print("continuing", m, "from", src, flush=True)
+            break
+    deadline = time.time() + 3600 * float(os.environ.get("MAX_HOURS", "11.2"))
     try:
         import torch
         n_gpu = torch.cuda.device_count()
@@ -195,16 +208,29 @@ def run_all(models=None, out_zip=None):
             procs[m] = subprocess.Popen(cmd(m), env={**env, "CUDA_VISIBLE_DEVICES": str(i)},
                                         stdout=log, stderr=subprocess.STDOUT, cwd=C.ROOT)
         while any(p.poll() is None for p in procs.values()):
-            time.sleep(600)
+            time.sleep(300)
+            if time.time() > deadline:
+                print("time limit reached: stopping and saving what is done", flush=True)
+                for p in procs.values():
+                    p.terminate()
             for m in models:
                 f = work / "raw" / m / "mcq.jsonl"
                 n = len(f.read_text().splitlines()) if f.exists() else 0
                 print(time.strftime("%H:%M"), m, n, "answers", flush=True)
     else:
         for m in models:
+            left = deadline - time.time()
+            if left < 600:
+                print("time limit reached before", m, flush=True)
+                break
             with open(work / f"{m}.log", "w") as log:
                 procs[m] = subprocess.Popen(cmd(m), env=env, stdout=log, stderr=subprocess.STDOUT, cwd=C.ROOT)
-                procs[m].wait()
+                try:
+                    procs[m].wait(timeout=left)
+                except subprocess.TimeoutExpired:
+                    print("time limit reached: stopping", m, flush=True)
+                    procs[m].terminate()
+                    procs[m].wait()
     for m, p in procs.items():
         tail = (work / f"{m}.log").read_text()[-1500:]
         print(f"--- {m} exited with {p.returncode}\n{tail}")
