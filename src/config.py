@@ -95,11 +95,12 @@ def model_source(key: str) -> str:
     env = os.environ.get(f"{key.upper()}_PATH")
     if env:
         return env
-    name = MODELS[key].split("/")[-1].lower()
+    words = {"medgemma": ["medgemma", "4b"], "qwen": ["qwen2.5-vl", "3b"]}.get(key, [key])
     base = Path("/kaggle/input")
     if base.exists():
         for cfg in sorted(base.rglob("config.json")):
             parent = cfg.parent
-            if name in str(parent).lower() and (parent / "tokenizer_config.json").exists():
+            path = str(parent).lower().replace("_", "-")
+            if all(w in path for w in words) and (parent / "tokenizer_config.json").exists():
                 return str(parent)
     return MODELS[key]
