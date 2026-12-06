@@ -160,7 +160,7 @@ def locate_data():
     return os.environ.get("DERM7PT_DIR", str(C.DERM7PT_DIR)), os.environ.get("PAD_DIR", str(C.PAD_DIR))
 
 
-def run_all(models=("qwen", "medgemma"), out_zip=None):
+def run_all(models=None, out_zip=None):
     """Prepare, run every model (in parallel when there are two GPUs), analyse, zip the outputs."""
     import subprocess
     import sys
@@ -169,8 +169,16 @@ def run_all(models=("qwen", "medgemma"), out_zip=None):
     d7, pad = locate_data()
     work = Path(os.environ.get("WORK_DIR", C.WORK_DIR))
     results = Path(os.environ.get("RESULTS_DIR", C.RESULTS_DIR))
+    models = models or os.environ.get("RUN_MODELS", "qwen,medgemma").split(",")
+    keep = []
     for m in models:
-        print(m, "loads from", C.model_source(m), flush=True)
+        src = C.model_source(m)
+        if m == "medgemma" and src == C.MODELS[m] and not os.environ.get("HF_TOKEN"):
+            print("skipping medgemma: it is gated on Hugging Face and no HF_TOKEN secret is set", flush=True)
+            continue
+        print(m, "loads from", src, flush=True)
+        keep.append(m)
+    models = keep
     if not (work / "manifest.csv").exists():
         prepare(d7, pad, work)
     try:
