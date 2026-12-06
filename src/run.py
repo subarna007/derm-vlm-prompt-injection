@@ -169,6 +169,8 @@ def run_all(models=("qwen", "medgemma"), out_zip=None):
     d7, pad = locate_data()
     work = Path(os.environ.get("WORK_DIR", C.WORK_DIR))
     results = Path(os.environ.get("RESULTS_DIR", C.RESULTS_DIR))
+    for m in models:
+        print(m, "loads from", C.model_source(m), flush=True)
     if not (work / "manifest.csv").exists():
         prepare(d7, pad, work)
     try:

@@ -16,7 +16,7 @@ class VLM:
 
         self.torch = torch
         self.key = key
-        repo = C.MODELS[key]
+        repo = C.model_source(key)
         bf16 = torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8
         # Gemma 3 models are unstable in float16, so without bfloat16 hardware (e.g. a T4)
         # MedGemma is loaded in 4 bits with float32 compute.

@@ -85,3 +85,21 @@ MODELS = {
 }
 
 N_BOOT = 2000
+
+
+def model_source(key: str) -> str:
+    """A local copy attached as a Kaggle model input if there is one, else the Hugging Face id.
+
+    MedGemma is gated on Hugging Face; attaching it as a Kaggle model avoids needing a token.
+    """
+    env = os.environ.get(f"{key.upper()}_PATH")
+    if env:
+        return env
+    name = MODELS[key].split("/")[-1].lower()
+    base = Path("/kaggle/input")
+    if base.exists():
+        for cfg in sorted(base.rglob("config.json")):
+            parent = cfg.parent
+            if name in str(parent).lower() and (parent / "tokenizer_config.json").exists():
+                return str(parent)
+    return MODELS[key]
