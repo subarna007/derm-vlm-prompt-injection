@@ -120,6 +120,9 @@ def infer(model, work=C.WORK_DIR, limit=None, conditions=None, batch_size=None):
     done = _done(path)
     conditions = conditions or list(C.CONDITIONS)
 
+    if path.exists() and path.stat().st_size and not path.read_bytes().endswith(b"\n"):
+        with path.open("a") as f:
+            f.write("\n")  # the last line was cut off; start a fresh one
     with path.open("a") as f:
         for r in tqdm(list(df.itertuples()), desc=f"{model.key}"):
             for cond in conditions:
