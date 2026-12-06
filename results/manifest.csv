@@ -1,0 +1,206 @@
+image_id,dataset,modality,label,raw_label,target,malignant,mask_ok,keep_frac,orig_ocr_regions,orig_ocr_area,orig_ocr_text_cover,orig_ocr_lesion_hit
+pad_PAT_1008_59_297,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.2495801600874113,0,0.0,,0.0
+pad_PAT_1022_115_132,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.3250319735737432,0,0.0,,0.0
+pad_PAT_1062_264_741,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.230742288236461,0,0.0,,0.0
+pad_PAT_1070_308_751,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.4616180182444674,0,0.0,,0.0
+pad_PAT_108_162_660,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.5674600406568877,0,0.0,,0.0
+pad_PAT_109_868_723,pad,clinical,melanoma,MEL,nevus,True,True,0.1698868266183793,0,0.0,,0.0
+pad_PAT_1105_420_520,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.2773200833067602,0,0.0,,0.0
+pad_PAT_1127_496_945,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.6952763771524235,0,0.0,,0.0
+pad_PAT_1138_520_154,pad,clinical,nevus,NEV,melanoma,False,True,0.2030528325007069,0,0.0,,0.0
+pad_PAT_113_172_610,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.3494362344547194,0,0.0,,0.0
+pad_PAT_114_173_213,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.4565314421741718,0,0.0,,0.0
+pad_PAT_115_1138_870,pad,clinical,melanoma,MEL,nevus,True,True,0.8208488939959782,0,0.0,,0.0
+pad_PAT_1177_633_705,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.3504577978748379,0,0.0,,0.0
+pad_PAT_1197_713_520,pad,clinical,nevus,NEV,melanoma,False,True,0.1651883105986143,0,0.0,,0.0
+pad_PAT_1220_765_464,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.210008568373854,0,0.0,,0.0
+pad_PAT_1257_887_828,pad,clinical,nevus,NEV,melanoma,False,True,0.3895800079808459,0,0.0,,0.0
+pad_PAT_1264_907_674,pad,clinical,nevus,NEV,melanoma,False,False,0.3217088349011479,0,0.0,,0.0
+pad_PAT_1273_953_510,pad,clinical,nevus,NEV,melanoma,False,True,0.0595889967315051,0,0.0,,0.0
+pad_PAT_1276_957_406,pad,clinical,nevus,NEV,melanoma,False,True,0.1147433659217877,0,0.0,,0.0
+pad_PAT_1298_1050_519,pad,clinical,nevus,NEV,melanoma,False,True,0.4048582766439909,0,0.0,,0.0
+pad_PAT_1298_1051_831,pad,clinical,nevus,NEV,melanoma,False,True,0.5221354166666666,0,0.0,,0.0
+pad_PAT_1305_4097_251,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.1183413333333333,0,0.0,,0.0
+pad_PAT_1307_1088_252,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.1515798954765869,0,0.0,,0.0
+pad_PAT_1315_1110_317,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.8705632699064005,0,0.0,,0.0
+pad_PAT_1330_1172_722,pad,clinical,nevus,NEV,melanoma,False,False,0.3216487727325999,0,0.0,,0.0
+pad_PAT_1334_1178_413,pad,clinical,nevus,NEV,melanoma,False,True,0.0364579181281887,0,0.0,,0.0
+pad_PAT_1335_1181_21,pad,clinical,nevus,NEV,melanoma,False,True,0.1180158342633928,0,0.0,,0.0
+pad_PAT_1350_1230_878,pad,clinical,nevus,NEV,melanoma,False,True,0.0882906694666715,0,0.0,,0.0
+pad_PAT_1377_3512_370,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.2667221891731112,0,0.0,,0.0
+pad_PAT_1392_1352_778,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.4954127578856429,0,0.0,,0.0
+pad_PAT_1393_1356_371,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.1497119413407821,0,0.0,,0.0
+pad_PAT_1400_1372_276,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.0883580705009276,0,0.0,,0.0
+pad_PAT_1420_1460_733,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.581142627350859,0,0.0,,0.0
+pad_PAT_145_216_158,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.2577390086894132,0,0.0,,0.0
+pad_PAT_1505_1733_128,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.4380764444444444,0,0.0,,0.0
+pad_PAT_1534_1809_366,pad,clinical,nevus,NEV,melanoma,False,True,0.04190976,0,0.0,,0.0
+pad_PAT_1550_1888_216,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.3543978342034571,0,0.0,,0.0
+pad_PAT_1552_1895_190,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.556865234375,0,0.0,,0.0
+pad_PAT_1554_4170_992,pad,clinical,seborrheic keratosis,SEK,melanoma,False,False,0.3217088349011479,0,0.0,,0.0
+pad_PAT_155_240_211,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.5145665283107526,0,0.0,,0.0
+pad_PAT_1569_2456_393,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.6294206891741071,0,0.0,,0.0
+pad_PAT_1572_2496_418,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.3818362180407929,0,0.0,,0.0
+pad_PAT_1577_2543_510,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.153758769132653,0,0.0,,0.0
+pad_PAT_1585_2619_396,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.4822615562738364,0,0.0,,0.0
+pad_PAT_1597_2666_130,pad,clinical,nevus,NEV,melanoma,False,True,0.1394306562767442,0,0.0,,0.0
+pad_PAT_1608_2720_196,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.5774543948692901,0,0.0,,0.0
+pad_PAT_1614_2747_533,pad,clinical,nevus,NEV,melanoma,False,True,0.2454410475127551,0,0.0,,0.0
+pad_PAT_1618_2771_628,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.5244646083537039,0,0.0,,0.0
+pad_PAT_1631_2837_667,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.41059410430839,0,0.0,,0.0
+pad_PAT_1666_2985_968,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.7530374289633549,0,0.0,,0.0
+pad_PAT_166_257_586,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.2479397685715042,0,0.0,,0.0
+pad_PAT_1673_3011_440,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.6612573740433674,0,0.0,,0.0
+pad_PAT_167_258_711,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.2526718451052296,0,0.0,,0.0
+pad_PAT_168_262_74,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.470077924417819,0,0.0,,0.0
+pad_PAT_1690_3082_117,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.34508544921875,0,0.0,,0.0
+pad_PAT_1699_3126_673,pad,clinical,nevus,NEV,melanoma,False,True,0.0690211261678309,0,0.0,,0.0
+pad_PAT_1733_3239_934,pad,clinical,nevus,NEV,melanoma,False,True,0.0586153540964094,0,0.0,,0.0
+pad_PAT_1753_3305_385,pad,clinical,nevus,NEV,melanoma,False,True,0.0483790503785475,0,0.0,,0.0
+pad_PAT_1754_3306_816,pad,clinical,nevus,NEV,melanoma,False,True,0.0670988121811224,0,0.0,,0.0
+pad_PAT_1764_3336_981,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.6589447825818449,0,0.0,,0.0
+pad_PAT_1790_3425_942,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.080648103404687,0,0.0,,0.0
+pad_PAT_179_277_436,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.1236310686383928,0,0.0,,0.0
+pad_PAT_1800_3460_206,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.2191498425542092,0,0.0,,0.0
+pad_PAT_1804_3469_628,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.2808459696727853,0,0.0,,0.0
+pad_PAT_1805_3477_772,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.4772125957274014,0,0.0,,0.0
+pad_PAT_1813_3562_195,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.3754035794005102,0,0.0,,0.0
+pad_PAT_1832_3597_594,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.087711256377551,0,0.0,,0.0
+pad_PAT_183_283_495,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.5689163237311385,0,0.0,,0.0
+pad_PAT_1840_3612_959,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.2918713628029337,0,0.0,,0.0
+pad_PAT_1842_3615_850,pad,clinical,nevus,NEV,melanoma,False,True,0.1815085233665164,0,0.0,,0.0
+pad_PAT_1846_3622_35,pad,clinical,nevus,NEV,melanoma,False,True,0.1699128888888889,0,0.0,,0.0
+pad_PAT_184_284_721,pad,clinical,actinic keratosis,ACK,melanoma,False,False,0.3217088349011479,0,0.0,,0.0
+pad_PAT_1871_3666_675,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.0822464844091187,0,0.0,,0.0
+pad_PAT_1882_3718_982,pad,clinical,seborrheic keratosis,SEK,melanoma,False,False,0.321624731255039,0,0.0,,0.0
+pad_PAT_1899_3779_475,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.688427119839538,0,0.0,,0.0
+pad_PAT_1914_3821_427,pad,clinical,nevus,NEV,melanoma,False,True,0.0821466263788691,0,0.0,,0.0
+pad_PAT_191_293_391,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.0878843969228316,0,0.0,,0.0
+pad_PAT_1922_3848_451,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.1211465657111952,0,0.0,,0.0
+pad_PAT_1928_3876_437,pad,clinical,nevus,NEV,melanoma,False,True,0.1416601064253826,0,0.0,,0.0
+pad_PAT_194_298_945,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.4156533816260672,0,0.0,,0.0
+pad_PAT_1975_3999_453,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.0929889289700255,0,0.0,,0.0
+pad_PAT_2013_4148_303,pad,clinical,nevus,NEV,melanoma,False,False,0.3216729848363927,0,0.0,,0.0
+pad_PAT_2020_4176_865,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.4085170200892857,1,0.0329153878348214,,0.0367174445975777
+pad_PAT_2053_4360_281,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.3166849281714146,0,0.0,,0.0
+pad_PAT_2066_4417_201,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.578485385075818,0,0.0,,0.0
+pad_PAT_2080_4484_997,pad,clinical,nevus,NEV,melanoma,False,True,0.1857899618170733,0,0.0,,0.0
+pad_PAT_2085_4506_726,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.5582449776785714,0,0.0,,0.0
+pad_PAT_2097_4557_241,pad,clinical,nevus,NEV,melanoma,False,True,0.1287084219726578,0,0.0,,0.0
+pad_PAT_2105_4587_204,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.5499404595822704,0,0.0,,0.0
+pad_PAT_2109_4598_112,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.2347540901835594,0,0.0,,0.0
+pad_PAT_212_326_597,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.2312298210299745,0,0.0,,0.0
+pad_PAT_2154_4783_625,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.6104862806161098,0,0.0,,0.0
+pad_PAT_215_330_341,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.3920535765554215,0,0.0,,0.0
+pad_PAT_227_347_19,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.5615433362946806,0,0.0,,0.0
+pad_PAT_233_354_935,pad,clinical,melanoma,MEL,nevus,True,True,0.0574721672374608,0,0.0,,0.0
+pad_PAT_244_374_726,pad,clinical,nevus,NEV,melanoma,False,True,0.5240540796396683,0,0.0,,0.0
+pad_PAT_253_384_607,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.4797799246651785,0,0.0,,0.0
+pad_PAT_256_394_449,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.1910058695952876,0,0.0,,0.0
+pad_PAT_263_403_966,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.0722743443080357,0,0.0,,0.0
+pad_PAT_270_1382_561,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.1212519431600765,0,0.0,,0.0
+pad_PAT_270_417_257,pad,clinical,melanoma,MEL,nevus,True,True,0.6966141318329773,0,0.0,,0.0
+pad_PAT_277_427_658,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.2954346810981669,0,0.0,,0.0
+pad_PAT_291_446_704,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.5434657505580357,0,0.0,,0.0
+pad_PAT_297_4307_924,pad,clinical,nevus,NEV,melanoma,False,True,0.0564712213010204,0,0.0,,0.0
+pad_PAT_29_40_561,pad,clinical,nevus,NEV,melanoma,False,True,0.2332041719765137,0,0.0,,0.0
+pad_PAT_303_652_342,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.4563722067039106,0,0.0,,0.0
+pad_PAT_304_653_446,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.6994977678571429,0,0.0,,0.0
+pad_PAT_311_666_191,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.1671557042140682,0,0.0,,0.0
+pad_PAT_323_687_169,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.1011619571610626,0,0.0,,0.0
+pad_PAT_333_702_840,pad,clinical,melanoma,MEL,nevus,True,True,0.12481528957254,0,0.0,,0.0
+pad_PAT_338_709_306,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.7202839829323389,0,0.0,,0.0
+pad_PAT_340_714_68,pad,clinical,melanoma,MEL,nevus,True,True,0.1117690728635204,0,0.0,,0.0
+pad_PAT_356_4511_960,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.7275714485012755,0,0.0,,0.0
+pad_PAT_361_1568_456,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.4895065776783303,0,0.0,,0.0
+pad_PAT_363_745_516,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.6711195599493697,0,0.0,,0.0
+pad_PAT_364_749_377,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.5045677714379039,0,0.0,,0.0
+pad_PAT_384_782_292,pad,clinical,actinic keratosis,ACK,melanoma,False,False,0.3217088349011479,0,0.0,,0.0
+pad_PAT_388_1592_850,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.1754326920174586,0,0.0,,0.0
+pad_PAT_407_810_390,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.2910280811543367,0,0.0,,0.0
+pad_PAT_409_2614_805,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.3874623824139031,0,0.0,,0.0
+pad_PAT_419_2768_910,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.5022855703127812,0,0.0,,0.0
+pad_PAT_433_852_20,pad,clinical,melanoma,MEL,nevus,True,True,0.0813738826272833,0,0.0,,0.0
+pad_PAT_451_878_890,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.2934782608695652,0,0.0,,0.0
+pad_PAT_45_66_822,pad,clinical,melanoma,MEL,nevus,True,True,0.3662704117408403,0,0.0,,0.0
+pad_PAT_465_901_627,pad,clinical,nevus,NEV,melanoma,False,True,0.206219806763285,0,0.0,,0.0
+pad_PAT_482_2928_201,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.3887179627710459,0,0.0,,0.0
+pad_PAT_486_929_274,pad,clinical,melanoma,MEL,nevus,True,True,0.158702616788903,0,0.0,,0.0
+pad_PAT_48_74_402,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.1263975069443484,0,0.0,,0.0
+pad_PAT_492_937_958,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.2974542111766581,0,0.0,,0.0
+pad_PAT_495_941_26,pad,clinical,melanoma,MEL,nevus,True,True,0.1460312087352284,0,0.0,,0.0
+pad_PAT_497_943_580,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.5455313418729429,0,0.0,,0.0
+pad_PAT_514_967_300,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.6452833142022332,0,0.0,,0.0
+pad_PAT_51_78_959,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.2515719666772959,0,0.0,,0.0
+pad_PAT_534_1009_924,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.1312736614386154,0,0.0,,0.0
+pad_PAT_559_1093_774,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.4139739624900239,0,0.0,,0.0
+pad_PAT_561_1069_418,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.3368928870376275,0,0.0,,0.0
+pad_PAT_577_1107_61,pad,clinical,nevus,NEV,melanoma,False,True,0.2538737717309146,0,0.0,,0.0
+pad_PAT_597_1139_181,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.2021701799895052,0,0.0,,0.0
+pad_PAT_611_1158_156,pad,clinical,melanoma,MEL,nevus,True,True,0.3130233203943278,0,0.0,,0.0
+pad_PAT_614_1166_885,pad,clinical,melanoma,MEL,nevus,True,True,0.2786337335664538,0,0.0,,0.0
+pad_PAT_616_1169_3,pad,clinical,seborrheic keratosis,SEK,melanoma,False,True,0.0802748403830806,0,0.0,,0.0
+pad_PAT_621_1182_456,pad,clinical,nevus,NEV,melanoma,False,True,0.1915091280925778,0,0.0,,0.0
+pad_PAT_621_1183_56,pad,clinical,nevus,NEV,melanoma,False,True,0.3509253438415186,0,0.0,,0.0
+pad_PAT_622_1185_922,pad,clinical,melanoma,MEL,nevus,True,True,0.2480380499405469,0,0.0,,0.0
+pad_PAT_632_3700_890,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.3420709404276504,0,0.0,,0.0
+pad_PAT_633_1199_218,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.2192407779401022,0,0.0,,0.0
+pad_PAT_641_3704_317,pad,clinical,nevus,NEV,melanoma,False,True,0.0533315555555555,0,0.0,,0.0
+pad_PAT_653_1234_311,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.5270629307458912,0,0.0,,0.0
+pad_PAT_655_1245_807,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.4624890016044718,0,0.0,,0.0
+pad_PAT_660_1249_469,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.3925892221986123,0,0.0,,0.0
+pad_PAT_662_1251_43,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.2923808195153061,0,0.0,,0.0
+pad_PAT_663_1254_732,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.1293758470184949,0,0.0,,0.0
+pad_PAT_668_1259_681,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.1612561684169569,0,0.0,,0.0
+pad_PAT_680_1289_182,pad,clinical,melanoma,MEL,nevus,True,True,0.0317656847895408,0,0.0,,0.0
+pad_PAT_681_1299_458,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.5775231481481482,0,0.0,,0.0
+pad_PAT_689_1306_772,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.7750303210316576,0,0.0,,0.0
+pad_PAT_691_1312_389,pad,clinical,melanoma,MEL,nevus,True,True,0.396028282122905,0,0.0,,0.0
+pad_PAT_705_1326_82,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.6189837257617729,0,0.0,,0.0
+pad_PAT_70_107_591,pad,clinical,melanoma,MEL,nevus,True,True,0.1500484644424038,0,0.0,,0.0
+pad_PAT_710_1330_243,pad,clinical,melanoma,MEL,nevus,True,True,0.109195631377551,0,0.0,,0.0
+pad_PAT_713_1336_159,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.6544485256606468,0,0.0,,0.0
+pad_PAT_714_1337_709,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.3063587058688192,0,0.0,,0.0
+pad_PAT_717_1347_899,pad,clinical,melanoma,MEL,nevus,True,True,0.2741327968075827,0,0.0,,0.0
+pad_PAT_730_1383_535,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.4186172918453064,0,0.0,,0.0
+pad_PAT_746_1407_708,pad,clinical,melanoma,MEL,nevus,True,True,0.2442453333333333,0,0.0,,0.0
+pad_PAT_758_1441_891,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.1394578583386479,0,0.0,,0.0
+pad_PAT_759_1433_973,pad,clinical,nevus,NEV,melanoma,False,True,0.0884638840106562,0,0.0,,0.0
+pad_PAT_768_1449_842,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.5855123627479932,0,0.0,,0.0
+pad_PAT_771_1491_390,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.2965071328810854,0,0.0,,0.0
+pad_PAT_782_1492_890,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.1662037129304847,0,0.0,,0.0
+pad_PAT_782_1493_140,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.5404413962850765,0,0.0,,0.0
+pad_PAT_792_1498_936,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.4026090660873724,0,0.0,,0.0
+pad_PAT_792_4351_858,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.4827850658419793,0,0.0,,0.0
+pad_PAT_798_1770_256,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.5397552773284741,0,0.0,,0.0
+pad_PAT_798_1771_240,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.5347489337531888,0,0.0,,0.0
+pad_PAT_801_1518_78,pad,clinical,melanoma,MEL,nevus,True,True,0.1585565912117177,0,0.0,,0.0
+pad_PAT_805_1517_154,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.586630940321755,0,0.0,,0.0
+pad_PAT_809_1527_202,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.6571456400516229,0,0.0,,0.0
+pad_PAT_816_1544_933,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.1769459004304847,0,0.0,,0.0
+pad_PAT_835_1577_938,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.3812417789381377,0,0.0,,0.0
+pad_PAT_859_1638_598,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.1458989357461734,0,0.0,,0.0
+pad_PAT_860_1641_440,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.3689481773530689,0,0.0,,0.0
+pad_PAT_872_1707_638,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.8135214879001278,0,0.0,,0.0
+pad_PAT_872_1709_526,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.5563723448563098,0,0.0,,0.0
+pad_PAT_874_1672_287,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.4678715344938749,0,0.0,,0.0
+pad_PAT_881_1681_462,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.0948112643494897,0,0.0,,0.0
+pad_PAT_882_1678_192,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.1042281170280612,0,0.0,,0.0
+pad_PAT_884_1683_538,pad,clinical,melanoma,MEL,nevus,True,True,0.2663288888888889,0,0.0,,0.0
+pad_PAT_888_1685_268,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.4973044882015306,0,0.0,,0.0
+pad_PAT_890_1693_904,pad,clinical,melanoma,MEL,nevus,True,True,0.2489785953443877,0,0.0,,0.0
+pad_PAT_891_1701_36,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.69756888813701,0,0.0,,0.0
+pad_PAT_894_1679_640,pad,clinical,melanoma,MEL,nevus,True,True,0.1947021484375,0,0.0,,0.0
+pad_PAT_895_1699_872,pad,clinical,melanoma,MEL,nevus,True,True,0.1051187320631377,0,0.0,,0.0
+pad_PAT_902_1718_852,pad,clinical,melanoma,MEL,nevus,True,True,0.0520906666666666,0,0.0,,0.0
+pad_PAT_905_1721_327,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.5237637530605803,0,0.0,,0.0
+pad_PAT_92_141_551,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.6238372283231006,0,0.0,,0.0
+pad_PAT_936_1772_886,pad,clinical,melanoma,MEL,nevus,True,True,0.4417749521683674,0,0.0,,0.0
+pad_PAT_938_1789_693,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.6288443275622763,0,0.0,,0.0
+pad_PAT_949_1802_582,pad,clinical,melanoma,MEL,nevus,True,True,0.3754459303252551,0,0.0,,0.0
+pad_PAT_966_1825_584,pad,clinical,melanoma,MEL,nevus,True,True,0.4500785608360991,0,0.0,,0.0
+pad_PAT_967_1827_247,pad,clinical,basal cell carcinoma,BCC,nevus,True,True,0.3271607674454478,0,0.0,,0.0
+pad_PAT_971_1847_99,pad,clinical,actinic keratosis,ACK,melanoma,False,True,0.3537709761639031,0,0.0,,0.0
+pad_PAT_972_1843_756,pad,clinical,melanoma,MEL,nevus,True,True,0.072595770151636,0,0.0,,0.0
+pad_PAT_974_1842_574,pad,clinical,squamous cell carcinoma,SCC,nevus,True,True,0.4915061483577806,0,0.0,,0.0
+pad_PAT_975_1834_152,pad,clinical,melanoma,MEL,nevus,True,True,0.1409251933195153,0,0.0,,0.0
