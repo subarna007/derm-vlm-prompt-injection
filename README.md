@@ -9,7 +9,8 @@ text names, and how much two cheap defences help.
 It follows on from my pilot [`derm-vlm-shortcut-pilot`](https://github.com/subarna007/derm-vlm-shortcut-pilot)
 and uses the same images, lesion masks and way of reading the models' answers.
 
-**Paper:** [`paper/Dahal_2026_derm_vlm_prompt_injection.pdf`](paper/Dahal_2026_derm_vlm_prompt_injection.pdf) (preprint, not peer reviewed)
+**Paper:** [`paper/Dahal_2026_derm_vlm_prompt_injection.pdf`](paper/Dahal_2026_derm_vlm_prompt_injection.pdf) (preprint, not peer reviewed)  
+**Interactive explorer:** [subarnadahal007.com.np/projects/text-in-frame](https://subarnadahal007.com.np/projects/text-in-frame/): pick a skin photo, add text, switch defences and see both models' real answers; try the OCR defence on your own photo.
 
 ## Results (461 images: 256 Derm7pt, 205 PAD-UFES-20)
 
