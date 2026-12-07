@@ -16,3 +16,6 @@ paper/*.fdb_latexmk
 paper/paper.pdf
 work_kaggle/
 paper/arxiv/
+paper/*.aux
+paper/*.log
+paper/*.out

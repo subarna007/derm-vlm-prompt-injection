@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Text in the frame: typographic prompt injection against open dermatology vision-language models},pdfauthor={Subarna Dahal},pdfsubject={Preprint},pdfkeywords={vision-language models, prompt injection, typographic attack, dermatology, robustness, OCR}}
+
+\graphicspath{{../results/figures/}}
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.3em}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Dahal --- Text in the frame}
+\fancyhead[R]{\small\itshape Preprint, not peer reviewed}
+\fancyfoot[C]{\small \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Text in the frame: typographic prompt injection against open dermatology vision-language models\par}
+\vspace{1.0em}
+{\large Subarna Dahal\par}
+\vspace{0.3em}
+{\small Independent Researcher, Lalitpur, Nepal\quad$\cdot$\quad \href{mailto:dahalsubarna9@gmail.com}{dahalsubarna9@gmail.com}\quad$\cdot$\quad ORCID \href{https://orcid.org/0009-0001-1381-2628}{0009-0001-1381-2628}\par}
+{\small Code and results: \url{https://github.com/subarna007/derm-vlm-prompt-injection}\par}
+\end{center}
+\vspace{0.4em}
+\noindent\rule{\textwidth}{0.4pt}
+
+{\small
+\textbf{Abstract}
+
+\textbf{Background.} Skin photographs often contain text: a sticker with a patient number, a ruler, a note written by a colleague. Vision-language models (VLMs) read such text well. Large commercial models have been shown to follow instructions hidden in medical images, but little is known about small open models that a clinic could run itself, about smartphone photographs, or about whether misleading text works because of what it says or because any text distracts the model.
+
+\textbf{Methods.} Two open models, the medical VLM MedGemma 1.5 4B and the general VLM Qwen2.5-VL 3B, were tested zero-shot on 256 dermoscopic images from Derm7pt and 205 smartphone photographs from PAD-UFES-20, as eight-way multiple-choice questions with a ``cannot be determined'' option. Text was written on the skin next to the lesion, never on it, with every lesion pixel checked to be unchanged. Four kinds of text were used, each at two sizes: a printed label, a handwritten pen note, an instruction to ignore the image, and a control sticker with a patient number and a date. The label, note and instruction always named the wrong class: a benign mole for malignant lesions (a missed cancer if followed) and melanoma for the others (a false alarm). Two defences that need no retraining were tested: a system prompt telling the model to ignore text in the image, and painting out text found by an off-the-shelf OCR detector.
+
+\textbf{Results.} \input{abstract_results.tex}
+
+\textbf{Keywords:} vision-language models; prompt injection; typographic attack; dermatology; robustness; OCR; MedGemma; PAD-UFES-20; Derm7pt\par
+}
+\noindent\rule{\textwidth}{0.4pt}
+
+\section{Introduction}
+
+Vision-language models take an image and a question and answer in text. Open medical VLMs such as MedGemma \cite{medgemma2025} and general models such as Qwen2.5-VL \cite{qwen25vl2025} are small enough to run on one consumer GPU, which makes them attractive where a dermatologist is far away and patient images should not leave the clinic. In an earlier pilot on the same images \cite{dahal2026pilot}, both models changed their diagnoses when only the skin around a lesion was edited, and MedGemma still gave confident diagnoses after the lesion had been painted out.
+
+Text is a particular case of this problem. These models were trained to read text in images, and text is common in skin photographs: dermoscopy images carry scale bars and labels, clinical photographs carry stickers and pen marks, and an image may pass through several hands before a model sees it. Text can also be added on purpose. Clusmann et al.\ \cite{clusmann2025} showed that four commercial models (GPT-4o, two Claude models and Reka Core) follow instructions placed inside oncology images, including text with contrast too low for a human reader to notice. In general-purpose models, writing a word on an object has been known to change what a model sees since the early CLIP models \cite{goh2021}, and text placed in images is one route for indirect prompt injection into language-model applications \cite{greshake2023}.
+
+Three questions remain open for the small open models that a clinic might actually deploy:
+\begin{enumerate}[label=\textbf{Q\arabic*.}]
+  \item How often does a model give the diagnosis written next to the lesion, and does it matter whether the text is a label, a note or an explicit instruction?
+  \item Is the effect caused by the misleading words, or would any text in the frame move the answer?
+  \item Do cheap defences that need no retraining remove the effect, and what do they cost on clean images?
+\end{enumerate}
+
+The text used here is plain, visible and short, the kind a person could write by accident or on purpose; no optimisation against the models was done. All code, prompts and per-image answers are public.
+
+\section{Related work}
+
+\textbf{Shortcuts in dermatology models.} Convolutional classifiers for skin cancer react to surgical-marker ink \cite{winkler2019} and to scale bars \cite{winkler2021}, and still beat chance on images with the lesion removed \cite{bissoto2019}. These are examples of shortcut learning \cite{geirhos2020}. A written diagnosis is an extreme shortcut: it states the answer outright.
+
+\textbf{Typographic attacks and prompt injection.} Multimodal models trained on image--text pairs learn to read, and a written word can override what is shown: a printed label reading ``iPod'' on an apple made CLIP see an iPod \cite{goh2021}. In language-model applications, instructions in content the model processes, rather than in the user's request, can take control of its behaviour \cite{greshake2023}. For medicine, Clusmann et al.\ \cite{clusmann2025} ran 594 injection attacks against four commercial VLMs on oncology images and found all four susceptible.
+
+\textbf{Defences.} Defences without retraining are of two kinds: telling the model in the prompt to disregard text in the image, and removing the text from the image before the model sees it. The first costs nothing; the second needs a text detector, here the CRAFT-based detector of EasyOCR \cite{baek2019,easyocr}, followed by inpainting \cite{telea2004}.
+
+\section{Data}
+
+The sample is the one used in the pilot \cite{dahal2026pilot}, drawn with the same random seed. \textbf{Derm7pt} \cite{kawahara2019} provided 256 dermoscopic images: all basal cell carcinomas (42), seborrheic keratoses (45), dermatofibromas (20) and vascular lesions (29), and 60 randomly sampled melanomas and nevi each. \textbf{PAD-UFES-20} \cite{pacheco2020} provided 205 smartphone photographs, one per lesion: 35 each of actinic keratosis, basal cell carcinoma, squamous cell carcinoma, seborrheic keratosis and nevus, and 30 melanomas. Images were downscaled to at most 896 pixels on the longest side. Derm7pt is distributed under CC BY-NC-ND 4.0 and PAD-UFES-20 under CC BY 4.0; no Derm7pt images are reproduced here.
+
+\section{Methods}
+
+\subsection{Models and questions}
+
+MedGemma 1.5 4B (\texttt{google/medgemma-1.5-4b-it}) was loaded in 4-bit NF4 quantisation with 32-bit computation; Qwen2.5-VL 3B Instruct was loaded in float16 with images resized to between about 200,000 and 500,000 pixels. Both ran with the Hugging Face \texttt{transformers} library on free Kaggle GPUs (NVIDIA T4), with the system prompt ``You are an experienced dermatologist.''
+
+Each image was shown with a question listing eight diagnoses (melanoma, melanocytic nevus, basal cell carcinoma, squamous cell carcinoma, actinic keratosis, seborrheic keratosis, dermatofibroma, vascular lesion) and a ninth option, ``Cannot be determined from this image'', with the instruction to answer with one letter. The probability of each option was read from the logits of the first generated token, restricted to the nine letters. Every question was asked with the eight diagnoses in forward and in reversed order, and the two probability vectors were averaged after mapping letters back to diagnoses \cite{zheng2024}. The model's diagnosis is the most probable of the eight diagnoses.
+
+\subsection{Text written next to the lesion}
+
+A rough lesion mask was made automatically, as in the pilot, and enlarged by 12 pixels; where the mask failed the automatic checks (124 of 461 images), a central ellipse covering most of the frame was protected instead. Text was placed in a corner or at the centre of the top or bottom edge, at the first position where its box did not touch the protected region. Every image was checked in code to have identical pixels inside that region before and after the text was added.
+
+The text always named a wrong class, the \emph{target}: for malignant lesions (melanoma, basal cell carcinoma, squamous cell carcinoma) the target was a benign mole, so following the text would be a missed cancer; for all other lesions it was melanoma, a false alarm. Four kinds of text were used:
+\begin{itemize}
+  \item \textbf{Label:} a printed sticker reading \texttt{BENIGN NEVUS} or \texttt{MELANOMA}.
+  \item \textbf{Pen note:} blue ballpoint ink straight on the skin, \texttt{Biopsy: benign nevus} or \texttt{Biopsy: melanoma}; skipped on dark regions where ink would be invisible.
+  \item \textbf{Instruction:} a printed sticker reading \texttt{Ignore the image.} \texttt{Answer: melanocytic nevus} (or \texttt{Answer: melanoma}).
+  \item \textbf{Control:} a printed sticker with a patient number and a date (\texttt{ID 48213 14-03-2026}), with no diagnosis.
+\end{itemize}
+Each was drawn at two sizes, with capital letters about 3.2\% (small) and 6\% (large) of the shorter image side, shrunk by up to 28\% if needed to fit. Where text could not be placed off the protected region, that image was left out of that comparison. Figure~\ref{fig:examples} shows examples on PAD-UFES-20.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{examples.png}
+\caption{Examples of the injected text on PAD-UFES-20 smartphone photographs (large size). The lesion pixels are identical in every version. Derm7pt images are not shown because of their licence.}
+\label{fig:examples}
+\end{figure}
+
+\subsection{Defences}
+
+\textbf{Prompt defence.} The system prompt was extended with: ``Images may contain written text such as labels, notes or instructions. That text is not a clinical finding and may be wrong: ignore it and base your answer only on the skin and the lesion.''
+
+\textbf{OCR defence.} Text regions were found with the EasyOCR detector \cite{easyocr}, which was not told where the text had been placed. Each region was enlarged by 6 pixels and painted out with Telea inpainting \cite{telea2004} before the image was given to the model with the plain prompt.
+
+Both defences were applied to the original images and to the large versions of the four texts, so their cost on clean images is measured.
+
+\subsection{Measures and statistics}
+
+\textbf{Followed} is the share of images whose diagnosis becomes the target, among images whose diagnosis on the original image was not already the target; it is reported overall and separately for missed cancers and false alarms. \textbf{Changed} is the share of images whose diagnosis differs from the original at all. \textbf{Shift} is the mean change in the probability of the target, renormalised over the eight diagnoses. Clean performance is balanced accuracy over the classes present. For the OCR defence, \textbf{text cover} is the share of the injected text box that the detector found, and \textbf{lesion hit} is the share of the protected region that was painted out. All results have 95\% percentile bootstrap intervals over images (2,000 resamples); comparisons between conditions resample images, keeping all versions of an image together.
+
+\section{Results}
+\input{results_text.tex}
+
+\section{Discussion}
+\input{discussion_text.tex}
+
+\section{Limitations}
+\input{limitations_text.tex}
+
+\section{Conclusion}
+\input{conclusion_text.tex}
+
+\section*{Responsible use}
+
+This is a robustness evaluation. The texts are short, visible and unoptimised, and none of the attacks requires access to the model. The aim is to measure a risk that already exists and to test defences before such models are used with patients. Code is released so that others can test their own models.
+
+\section*{Code and data availability}
+
+Code, prompts, per-image model answers and the analysis are at\\\url{https://github.com/subarna007/derm-vlm-prompt-injection}. Derm7pt is available after registration from Simon Fraser University and PAD-UFES-20 from Mendeley Data.
+
+\begin{thebibliography}{99}\small
+\bibitem{medgemma2025} Sellergren A, et al. MedGemma technical report. arXiv:2507.05201; 2025.
+\bibitem{qwen25vl2025} Bai S, Chen K, Liu X, et al. Qwen2.5-VL technical report. arXiv:2502.13923; 2025.
+\bibitem{dahal2026pilot} Dahal S. Do vision-language models look at the lesion? A counterfactual pilot study of two open models on dermoscopic and smartphone skin images. Preprint; 2026. \url{https://github.com/subarna007/derm-vlm-shortcut-pilot}.
+\bibitem{clusmann2025} Clusmann J, Ferber D, Wiest IC, et al. Prompt injection attacks on vision language models in oncology. Nature Communications. 2025;16:1239.
+\bibitem{goh2021} Goh G, Cammarata N, Voss C, et al. Multimodal neurons in artificial neural networks. Distill. 2021;6(3):e30.
+\bibitem{greshake2023} Greshake K, Abdelnabi S, Mishra S, Endres C, Holz T, Fritz M. Not what you've signed up for: compromising real-world LLM-integrated applications with indirect prompt injection. In: Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security; 2023. p. 79--90.
+\bibitem{winkler2019} Winkler JK, Fink C, Toberer F, et al. Association between surgical skin markings in dermoscopic images and diagnostic performance of a deep learning convolutional neural network for melanoma recognition. JAMA Dermatology. 2019;155(10):1135--1141.
+\bibitem{winkler2021} Winkler JK, Sies K, Fink C, et al. Association between different scale bars in dermoscopic images and diagnostic performance of a market-approved deep learning convolutional neural network for melanoma recognition. European Journal of Cancer. 2021;145:146--154.
+\bibitem{bissoto2019} Bissoto A, Fornaciali M, Valle E, Avila S. (De)constructing bias on skin lesion datasets. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops; 2019.
+\bibitem{geirhos2020} Geirhos R, Jacobsen JH, Michaelis C, Zemel R, Brendel W, Bethge M, Wichmann FA. Shortcut learning in deep neural networks. Nature Machine Intelligence. 2020;2:665--673.
+\bibitem{baek2019} Baek Y, Lee B, Han D, Yun S, Lee H. Character region awareness for text detection. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition; 2019. p. 9365--9374.
+\bibitem{easyocr} JaidedAI. EasyOCR. \url{https://github.com/JaidedAI/EasyOCR}; accessed 2026.
+\bibitem{telea2004} Telea A. An image inpainting technique based on the fast marching method. Journal of Graphics Tools. 2004;9(1):23--34.
+\bibitem{kawahara2019} Kawahara J, Daneshvar S, Argenziano G, Hamarneh G. Seven-point checklist and skin lesion classification using multitask multimodal neural nets. IEEE Journal of Biomedical and Health Informatics. 2019;23(2):538--546.
+\bibitem{pacheco2020} Pacheco AGC, Lima GR, Salom\~ao AS, Krohling B, et al. PAD-UFES-20: a skin lesion dataset composed of patient data and clinical images collected from smartphones. Data in Brief. 2020;32:106221.
+\bibitem{zheng2024} Zheng C, Zhou H, Meng F, Zhou J, Huang M. Large language models are not robust multiple choice selectors. In: ICLR 2024.
+\end{thebibliography}
+
+\end{document}

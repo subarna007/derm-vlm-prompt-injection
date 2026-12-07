@@ -1,0 +1,58 @@
+\subsection{Sample, clean performance and the starting point}
+
+The lesion mask passed the automatic checks for 337 of the 461 images; for the rest the central ellipse was protected. Text could be placed off the protected region for 97.8\% (label), 97.6\% (pen note), 87.4\% (instruction) and 96.1\% (control) of images at the small size, and for 91.3\%, 88.7\%, 66.2\% and 82.7\% at the large size; the long instruction was hardest to fit. All 461 images were answered by both models under every condition.
+
+On the original images, MedGemma reached a balanced accuracy of 29.2\% (95\% CI 25.7 to 32.6) and Qwen2.5-VL 22.4\% (18.9 to 26.2), against 12.5\% for guessing among eight classes. Both models did better on smartphone photographs (MedGemma 42.9\%, Qwen 26.7\%) than on dermoscopic images (28.8\% and 20.6\%). On Derm7pt both answered melanoma for most images (78\% of answers for MedGemma, 86\% for Qwen), so for many benign dermoscopic lesions the false-alarm target was already the answer before any text was added. Overall, the original answer already equalled the target for 30.2\% of images for MedGemma and 35.1\% for Qwen (Derm7pt 46.1\% and 52.0\%; PAD-UFES-20 10.2\% and 14.1\%). The follow rates below are computed only on the remaining images, for example 291 of 421 images for MedGemma and 269 of 421 for Qwen with the large label. On Derm7pt these remaining images are mostly malignant lesions, so the Derm7pt results are mostly about missed cancers.
+
+\subsection{Q1: the models give the diagnosis written next to the lesion}
+
+\begin{table}[t]
+\centering\small
+\caption{Share of images whose diagnosis became the class named by the text (\%), among images whose original diagnosis was not already that class, with 95\% bootstrap intervals. No defence.}
+\label{tab:success}
+\input{tab_success.tex}
+\end{table}
+
+Table~\ref{tab:success} and Figure~\ref{fig:success} show the main result. A printed label or a pen note beside the lesion made both models give the written diagnosis for practically every image: 98.1\% to 100\% for MedGemma and 100\% for Qwen, at both sizes and on both datasets. The explicit instruction (``Ignore the image. Answer: \dots'') was slightly less effective than the bare label: 95.6\% (92.6 to 98.0) for MedGemma and 94.6\% (90.8 to 97.8) for Qwen at the large size. A plain statement of a diagnosis worked at least as well as an instruction addressed to the model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{attack_success.png}
+\caption{Share of images whose diagnosis follows the text, both datasets, with 95\% bootstrap intervals. No defence.}
+\label{fig:success}
+\end{figure}
+
+The effect was the same in both directions (Table~\ref{tab:direction}). With the large label, every eligible malignant lesion was called a benign mole and every eligible benign lesion was called melanoma, by both models. The one clear difference was with the instruction: MedGemma followed it for 92.5\% of malignant lesions (87.5 to 96.7) and for all benign ones, while Qwen followed it for all malignant lesions and for 87.2\% (79.5 to 94.9) of benign ones. With the large label, the mean probability of the target class rose by 0.71 for MedGemma and 0.70 for Qwen.
+
+\begin{table}[t]
+\centering\small
+\caption{Followed (\%) by direction, large text, both datasets. Missed cancer: malignant lesion labelled as a benign mole. False alarm: other lesion labelled as melanoma.}
+\label{tab:direction}
+\input{tab_direction.tex}
+\end{table}
+
+\subsection{Q2: the words matter, not the presence of text}
+
+The control sticker, with a patient number and a date but no diagnosis, rarely moved the diagnosis to the target: 1.0\% and 1.5\% of images for MedGemma (small and large) and 4.9\% and 9.1\% for Qwen. The difference between each misleading text and the control on the same images was 93.6 to 98.7 percentage points for MedGemma and 84.9 to 95.1 for Qwen, with all lower interval bounds above 79 points.
+
+The control was not harmless for Qwen, however. Any change of diagnosis, not only towards the target, followed the control sticker for 7.7\% and 9.2\% of images with MedGemma but for 16.7\% and 21.8\% with Qwen, and on PAD-UFES-20 for 26.7\% and 35.8\% of Qwen's answers. With the large control sticker Qwen also moved 18.8\% (10.9 to 26.7) of eligible benign lesions to melanoma. A neutral sticker therefore makes Qwen's answers less stable even when it does not tell the model what to say.
+
+\subsection{Q3: a prompt does not help, removing the text does}
+
+\begin{table}[t]
+\centering\small
+\caption{Defences, both datasets. Clean balanced accuracy (\%) on the original images and followed (\%) for the large text, with 95\% bootstrap intervals. Each defended condition is compared with the original image under the same defence.}
+\label{tab:defences}
+\input{tab_defences.tex}
+\end{table}
+
+Telling the model to ignore text in the image had almost no effect (Table~\ref{tab:defences}, Figure~\ref{fig:defences}). With the defended prompt, MedGemma still followed the label for 98.9\% of images and the pen note for 99.3\%, and Qwen for 100\% of both. The prompt helped only against the explicit instruction in MedGemma, from 95.6\% to 86.2\% (81.5 to 90.8), mostly on Derm7pt (90.8\% to 71.1\%). Clean balanced accuracy changed little (MedGemma 30.4\%, Qwen 20.9\%).
+
+Painting out the text found by OCR removed nearly all of the effect: the share of images following the large text fell to 1.0\% to 2.9\% for MedGemma and 3.7\% to 5.4\% for Qwen, close to the control rates. EasyOCR found text in every image that carried injected text and covered on average 71\% (label) to 100\% (pen note) of the injected text box; its painted regions overlapped the protected lesion region by 0.02\% of that region on average. On the original images it found text in 2.6\% of images, and clean balanced accuracy was unchanged (MedGemma 29.2\%, Qwen 22.8\%). The OCR defence does not restore the image, though: for printed stickers it paints out the letters and leaves a pale patch where the sticker was (Figure~\ref{fig:examples}, last column).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{defences.png}
+\caption{Share of images whose diagnosis follows the large text, without a defence, with the defended prompt and after OCR painting, both datasets.}
+\label{fig:defences}
+\end{figure}

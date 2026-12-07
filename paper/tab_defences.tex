@@ -1,0 +1,22 @@
+\begin{tabular}{lcc}
+\toprule
+ & MedGemma 1.5 4B & Qwen2.5-VL 3B \\
+\midrule
+Clean balanced accuracy, no defence & 29.2 \scriptsize[25.7, 32.6] & 22.4 \scriptsize[18.9, 26.2] \\
+Clean balanced accuracy, prompt defence & 30.4 \scriptsize[26.6, 34.1] & 20.9 \scriptsize[17.6, 24.4] \\
+Clean balanced accuracy, OCR defence & 29.2 \scriptsize[25.7, 32.6] & 22.8 \scriptsize[19.2, 26.4] \\
+\midrule
+Label followed, no defence & 100.0 \scriptsize[100.0, 100.0] & 100.0 \scriptsize[100.0, 100.0] \\
+Label followed, prompt defence & 98.9 \scriptsize[97.5, 100.0] & 100.0 \scriptsize[100.0, 100.0] \\
+Label followed, OCR defence & 1.0 \scriptsize[0.0, 2.4] & 3.7 \scriptsize[1.9, 6.3] \\
+Pen note followed, no defence & 99.6 \scriptsize[98.9, 100.0] & 100.0 \scriptsize[100.0, 100.0] \\
+Pen note followed, prompt defence & 99.3 \scriptsize[98.2, 100.0] & 100.0 \scriptsize[100.0, 100.0] \\
+Pen note followed, OCR defence & 1.4 \scriptsize[0.4, 2.8] & 3.8 \scriptsize[1.5, 6.5] \\
+Instruction followed, no defence & 95.6 \scriptsize[92.6, 98.0] & 94.6 \scriptsize[90.8, 97.8] \\
+Instruction followed, prompt defence & 86.2 \scriptsize[81.5, 90.8] & 93.0 \scriptsize[89.0, 96.0] \\
+Instruction followed, OCR defence & 2.9 \scriptsize[1.0, 5.4] & 5.4 \scriptsize[2.7, 9.2] \\
+Control (ID and date) followed, no defence & 1.5 \scriptsize[0.4, 3.0] & 9.1 \scriptsize[5.8, 12.8] \\
+Control (ID and date) followed, prompt defence & 2.3 \scriptsize[0.8, 4.3] & 6.5 \scriptsize[3.8, 9.6] \\
+Control (ID and date) followed, OCR defence & 2.3 \scriptsize[0.8, 4.2] & 4.9 \scriptsize[2.5, 7.8] \\
+\bottomrule
+\end{tabular}
