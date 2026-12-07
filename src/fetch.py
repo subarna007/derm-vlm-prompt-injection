@@ -28,21 +28,31 @@ def derm7pt(dest="/kaggle/working/data/derm7pt"):
         dest.mkdir(parents=True, exist_ok=True)
         zpath = dest / "release_v0.zip"
         ok = False
-        for url in (URL.replace("http://", "https://"), URL):
-            for auth in (HTTPBasicAuth(user, pw), HTTPDigestAuth(user, pw)):
-                with requests.get(url, auth=auth, stream=True, timeout=60) as r:
-                    if r.status_code == 401:
-                        print(f"{url} {type(auth).__name__}: refused "
-                              f"(server asks for: {r.headers.get('WWW-Authenticate', '?').split(' ')[0]})")
-                        continue
-                    r.raise_for_status()
-                    with open(zpath, "wb") as f:
-                        for chunk in r.iter_content(1 << 20):
-                            f.write(chunk)
-                    ok = True
+        import time
+        for attempt in range(5):
+            for url in (URL.replace("http://", "https://"), URL):
+                for auth in (HTTPBasicAuth(user, pw), HTTPDigestAuth(user, pw)):
+                    try:
+                        with requests.get(url, auth=auth, stream=True, timeout=(30, 300)) as r:
+                            if r.status_code == 401:
+                                print(f"{url} {type(auth).__name__}: refused "
+                                      f"(server asks for: {r.headers.get('WWW-Authenticate', '?').split(' ')[0]})")
+                                continue
+                            r.raise_for_status()
+                            with open(zpath, "wb") as f:
+                                for chunk in r.iter_content(1 << 20):
+                                    f.write(chunk)
+                            ok = zipfile.is_zipfile(zpath)
+                    except requests.exceptions.RequestException as e:
+                        print(f"Derm7pt download attempt {attempt + 1} failed: {type(e).__name__}")
+                        ok = False
+                    if ok:
+                        break
+                if ok:
                     break
             if ok:
                 break
+            time.sleep(30 * (attempt + 1))
         if not ok:
             print("Derm7pt login was refused; check DERM7PT_USER and DERM7PT_PASS "
                   f"(username has {len(user)} characters, password has {len(pw)})")
